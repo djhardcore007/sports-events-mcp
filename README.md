@@ -299,6 +299,55 @@ npm run dev
 npm run clean
 ```
 
+## Python Fast-Agent Example (using uv)
+
+This repository also includes a minimal Python agent example and test harness that use the MCP server as a remote tools backend.
+
+### 1. Setup Python environment with uv
+
+From the repo root:
+
+```bash
+cd python-agent
+
+# Install dependencies and create a managed virtualenv using uv
+uv sync
+
+# Set your BALLDONTLIE API key for the Python agent and tests
+echo "BALLDONTLIE_API_KEY=your_api_key_here" > .env
+```
+
+### 2. Start the MCP server
+
+From the project root in another terminal:
+
+```bash
+npm run build
+npm start
+```
+
+### 3. Run the Python FastAgent
+
+From `python-agent`:
+
+```bash
+cd python-agent
+uv run agent.py
+```
+
+The agent will connect to `http://localhost:3000/mcp`, forward your `BALLDONTLIE_API_KEY` via the `Authorization` header, and use the sports tools (e.g. `nba_get_teams`).
+
+### 4. Run MCP server smoke tests
+
+From `python-agent`:
+
+```bash
+cd python-agent
+uv run test_mcp_server.py
+```
+
+This will exercise `/health`, `tools/list`, and a real tool call (`nba_get_teams`) against the running MCP server.
+
 ## API Tiers
 
 BALLDONTLIE offers different tiers with varying access levels:
